@@ -14,21 +14,23 @@ export const Profile: FC = () => {
   const dispatch = useDispatch();
   const user = useSelector(selectUser);
 
-  if (!user) return null;
-
   const [formValue, setFormValue] = useState({
-    name: user.name,
-    email: user.email,
+    name: user?.name || '',
+    email: user?.email || '',
     password: ''
   });
 
   useEffect(() => {
-    setFormValue((prevState) => ({
-      ...prevState,
-      name: user?.name || '',
-      email: user?.email || ''
-    }));
+    if (user) {
+      setFormValue({
+        name: user.name,
+        email: user.email,
+        password: ''
+      });
+    }
   }, [user]);
+
+  if (!user) return null;
 
   const isFormChanged =
     formValue.name !== user?.name ||
